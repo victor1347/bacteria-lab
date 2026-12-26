@@ -21,7 +21,9 @@ select{width:100%}
 <main>
 <div id="view"></div>
 <div class="row"><button id="play">تشغيل</button><button id="reset">إعادة</button><button id="feed">أضف طعام</button></div>
+<div class="row"><button id="tags">إخفاء الأسماء</button></div>
 <div class="card" id="stats"></div>
+<div class="card"><details open><summary><b>🎨 الأنواع (اللون الأصلي والشكل)</b></summary><p><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:hsl(119,85%,55%);margin-inline-end:6px"></i><b>E. coli</b> — أخضر، عصية قصيرة بأسواط. تقدر تتعلم أكل السترات.</p><p><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:hsl(36,85%,55%);margin-inline-end:6px"></i><b>Bacillus subtilis</b> — برتقالي، عصية طويلة. تتحول إلى بوغ من تجوع.</p><p><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:hsl(209,85%,55%);margin-inline-end:6px"></i><b>Caulobacter crescentus</b> — أزرق، هلالية بساق. الخلية الوليدة أسرع لفترة.</p><p><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:hsl(288,85%,55%);margin-inline-end:6px"></i><b>Vibrio fischeri</b> — بنفسجي، منحنية بسوط واحد. تضيء من تتجمع.</p><p><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:hsl(353,85%,55%);margin-inline-end:6px"></i><b>Deinococcus radiodurans</b> — أحمر، أربع كرات. تقاوم الإشعاع.</p><p>اللون صفة وراثية، فممكن يتغير بالطفرات. الاسم والشكل يبقون نفسهم.</p></details><details open><summary><b>🔎 العلامات</b></summary><p><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#fff;margin-inline-end:6px"></i>نقطة بيضاء: طعام.</p><p><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#ffd633;margin-inline-end:6px"></i>نقطة صفراء: سترات، تاكلها فقط E. coli اللي جين قدرتها فوق 0.7.</p><p><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#a33;margin-inline-end:6px"></i>منطقة حمراء: مضاد حيوي، وكل ما تغمق يزيد تركيزه.</p><p>◯ كرة شبكية بيضاء: البكتيريا المحددة.</p><p>خلية صغيرة وغامقة: بوغ خامل (Bacillus).</p><p>خلية ساطعة: إضاءة جماعية (Vibrio).</p><p>الصندوق: حدود الوسط اللي تعيش بيه البكتيريا.</p></details><details open><summary><b>🧬 الجينات</b></summary><p><b>السرعة</b>: سرعة الحركة. <b>الامتصاص</b> و<b>الكفاءة</b>: الطاقة المكتسبة من الأكل.</p><p><b>عتبة الانقسام</b>: الطاقة المطلوبة للتكاثر. <b>الطفرات</b>: احتمال تغير الحمض بالأولاد.</p><p><b>الاستشعار</b>: مسافة رؤية الطعام. <b>مقاومة المضاد</b> و<b>إصلاح الحمض</b>: الحماية من المضاد والإشعاع.</p><p><b>القدرة الخاصة</b>: ميزة النوع. <b>الحجم</b> و<b>اللون</b>: الشكل الظاهر.</p></details><details open><summary><b>🕹️ شلون تستخدمه</b></summary><p>اضغط «تشغيل». اسحب للتدوير وقرّب بإصبعين. اضغط على بكتيريا حتى تشوف حمضها وتعدله.</p><p>«أعلى جيل»: كم مرة تكاثرت السلالة. «مقاومة»: متوسط مقاومة المضاد، وتشوف بيها الانتخاب الطبيعي.</p></details></div>
 <div class="card">
 <select id="sp"></select><p id="info"></p>
 <textarea id="dna" rows="4"></textarea><div id="msg">اضغط على بكتيريا لتحديدها.</div>
@@ -40,7 +42,7 @@ const SP=[
 ['E. coli',[.45,.6,.5,.4,.3,.4,.15,.3,.3,.4,.33],'القدرة الخاصة فوق 0.7 تسمح بأكل السترات (الأصفر).'],
 ['Bacillus subtilis',[.4,.5,.6,.45,.25,.4,.2,.4,.7,.55,.1],'عند الجوع تتحول إلى بوغ خامل ومقاوم. القدرة الخاصة تحدد قوة التبوغ.'],
 ['Caulobacter crescentus',[.35,.45,.8,.45,.25,.6,.15,.4,.6,.45,.58],'انقسام غير متماثل: الخلية الوليدة أسرع مؤقتاً.'],
-['Vibrio fischeri',[.8,.65,.45,.45,.3,.5,.1,.3,.6,.4,.5],'تضيء عندما يتجمع أقاربها (استشعار النصاب).'],
+['Vibrio fischeri',[.8,.65,.45,.45,.3,.5,.1,.3,.6,.4,.8],'تضيء عندما يتجمع أقاربها (استشعار النصاب).'],
 ['Deinococcus radiodurans',[.4,.6,.75,.4,.2,.5,.2,.95,.5,.55,.98],'إصلاح قوي للحمض يجعلها تتحمل الإشعاع.']];
 const enc=v=>{let n=Math.round(Math.max(0,Math.min(1,v))*65535),s='';for(let i=0;i<8;i++){s=B[n&3]+s;n>>=2}return s};
 const dec=s=>{let n=0;for(const c of s)n=n*4+B.indexOf(c);return n/65535};
@@ -53,7 +55,7 @@ let bact=[],food=[],sel=null,run=false,tick=0;
 const rp=()=>[R()*40-20,R()*16-8,R()*30-15];
 function mk(s,dna,p,gen=0,e=1.2){const v=vals(dna);return{s,dna,v,p:p.slice(),d:[R()-.5,R()-.5,R()-.5],e,gen,alive:true,spore:false,young:0,glow:false,t:null}}
 function addFood(n,c){for(let i=0;i<n&&food.length<700;i++)food.push({p:rp(),c,on:true})}
-function reset(){bact=[];food=[];sel=null;tick=0;SP.forEach((s,i)=>{for(let k=0;k<15;k++)bact.push(mk(i,make(s[1]),rp()))});addFood(350,false);addFood(num('cit')*15,true)}
+function reset(){bact=[];food=[];sel=null;tick=0;SP.forEach((s,i)=>{for(let k=0;k<6;k++)bact.push(mk(i,make(s[1]),rp()))});addFood(350,false);addFood(num('cit')*15,true)}
 const zone=x=>Math.min(3,Math.floor((20-x)/10))/3;
 const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
 function sim(){tick++;addFood(num('food'),false);if(tick%5==0)addFood(num('cit'),true);
@@ -76,28 +78,48 @@ for(const b of bact){const[sp,up,ef,th,mu,se,res,rep,spec,size]=b.v,cit=b.s==0&&
   const c=mk(b.s,n,b.p,b.gen+1,b.e);if(b.s==2)c.young=40+spec*80|0;born.push(c)}}
 bact=bact.filter(b=>b.alive).concat(born);food=food.filter(f=>f.on)}
 function mutateB(b,r){b.dna=b.dna.replace(/./g,c=>R()<r?B[R()*4|0]:c);b.v=vals(b.dna)}
-
+ 
 // 3D
 const box=$('view'),T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.1,500),ren=new T.WebGLRenderer({antialias:true});
 ren.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(ren.domElement);
 scene.add(new T.AmbientLight(0xffffff,.55));const sun=new T.DirectionalLight(0xffffff,.8);sun.position.set(10,20,15);scene.add(sun);
 scene.add(new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(40,16,30)),new T.LineBasicMaterial({color:0x34414b})));
 const zones=[1,2,3].map(i=>{const m=new T.Mesh(new T.BoxGeometry(10,16,30),new T.MeshBasicMaterial({color:0xff3344,transparent:true,depthWrite:false}));m.position.x=15-i*10;scene.add(m);return m});
-const cyl=(r,l)=>{const g=new T.CylinderGeometry(r,r,l,10);g.rotateZ(Math.PI/2);return g};
-const arc=(r,t,a)=>{const g=new T.TorusGeometry(r,t,8,14,a);g.rotateZ(Math.PI/2-a/2);g.translate(0,-r,0);return g};
-const geo=[cyl(.3,1.1),cyl(.22,1.7),arc(.8,.22,2),arc(.55,.3,1.7),new T.IcosahedronGeometry(.55,1)];
-const mesh=geo.map(g=>{const m=new T.InstancedMesh(g,new T.MeshLambertMaterial(),MAX+100);m.frustumCulled=false;scene.add(m);return m});
+// merge parts into one model
+function merge(a){const P=[],N=[];for(let g of a){if(g.index)g=g.toNonIndexed();P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array)}
+const m=new T.BufferGeometry();m.setAttribute('position',new T.Float32BufferAttribute(P,3));m.setAttribute('normal',new T.Float32BufferAttribute(N,3));return m}
+const V=(x,y=0,z=0)=>new T.Vector3(x,y,z);
+const ball=(r,x,y=0,z=0)=>{const g=new T.SphereGeometry(r,10,8);g.translate(x,y,z);return g};
+const tube=(pts,r,n=14,m=8)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts),n,r,m);
+const body=(pts,r)=>[tube(pts,r),ball(r,pts[0].x,pts[0].y,pts[0].z),ball(r,pts[pts.length-1].x,pts[pts.length-1].y,pts[pts.length-1].z)];
+const tail=(x,y,z,dx,dy,dz,len)=>tube(Array.from({length:8},(_,i)=>{const t=i/7,w=Math.sin(t*9)*.18*t,u=Math.cos(t*9)*.18*t;return V(x+dx*len*t,y+dy*len*t+w,z+dz*len*t+u)}),.035,16,4);
+const rod=(l,r)=>body([V(-l/2),V(0),V(l/2)],r);
+const pili=(l,r)=>Array.from({length:14},(_,i)=>{const a=i*2.4,x=-l/2+l*i/13;return tube([V(x,Math.cos(a)*r,Math.sin(a)*r),V(x,Math.cos(a)*(r+.22),Math.sin(a)*(r+.22))],.015,1,3)});
+const geo=[
+merge([...rod(1,.32),...pili(1,.32),tail(-.7,0,0,-1,0,0,1.5),tail(-.3,.3,0,-.9,.3,0,1.3),tail(-.3,-.3,0,-.9,-.3,0,1.3)]),
+merge([...rod(1.7,.24),...[[-.6,1,0],[0,-1,0],[.4,0,1],[-.2,0,-1],[.7,1,0]].map(([x,y,z])=>tail(x,y*.22,z*.22,-.7,y*.7,z*.7,1.1))]),
+merge([...body([V(-.6,-.1),V(0,.18),V(.6,-.1)],.24),tube([V(-.6,-.1),V(-1,-.3),V(-1.5,-.35)],.06,8,5),ball(.13,-1.5,-.35)]),
+merge([...body([V(-.45,-.15),V(0,.14),V(.45,-.08)],.27),tail(-.65,-.17,0,-1,0,0,1.7)]),
+merge([[1,1],[1,-1],[-1,1],[-1,-1]].map(([x,y])=>ball(.38,x*.3,y*.3)))];
+const mesh=geo.map(g=>{const m=new T.InstancedMesh(g,new T.MeshPhongMaterial({shininess:60}),MAX+100);m.frustumCulled=false;scene.add(m);return m});
+// name labels
+const tags=SP.map(s=>{const c=document.createElement('canvas');c.width=512;c.height=64;const x=c.getContext('2d');x.font='bold 34px sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle='#000';x.strokeText(s[0],256,32);x.fillStyle='#fff';x.fillText(s[0],256,32);
+return new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true})});
+const labels=new T.Group();scene.add(labels);let showNames=true;
+function names(){let n=0;if(showNames)for(const b of bact){let l=labels.children[n];if(!l){l=new T.Sprite(tags[b.s]);l.scale.set(6.4,.8,1);labels.add(l)}l.material=tags[b.s];l.position.set(b.p[0],b.p[1]+1,b.p[2]);l.visible=true;n++}
+for(;n<labels.children.length;n++)labels.children[n].visible=false}
+$('tags').onclick=()=>{showNames=!showNames;$('tags').textContent=showNames?'إخفاء الأسماء':'إظهار الأسماء'};
 const pts=[0xffffff,0xffd633].map(c=>{const p=new T.Points(new T.BufferGeometry(),new T.PointsMaterial({color:c,size:.3}));p.frustumCulled=false;scene.add(p);return p});
 const ring=new T.Mesh(new T.SphereGeometry(1.4,12,8),new T.MeshBasicMaterial({wireframe:true}));scene.add(ring);
 const o=new T.Object3D(),col=new T.Color(),X=new T.Vector3(1,0,0);let map=[];
 function draw(){map=mesh.map(()=>[]);for(const b of bact){const k=map[b.s];if(k.length>=MAX+100)continue;const i=k.length;k.push(b);
- o.position.set(...b.p);o.quaternion.setFromUnitVectors(X,new T.Vector3(...b.d).normalize());o.scale.setScalar((.6+b.v[9]*.9)*(b.spore?.5:1));o.updateMatrix();mesh[b.s].setMatrixAt(i,o.matrix);
+ o.position.set(...b.p);o.quaternion.setFromUnitVectors(X,new T.Vector3(...b.d).normalize());o.scale.setScalar((.6+b.v[9]*.9)*(b.spore?.5:1));o.rotateX(performance.now()*.004+i);o.updateMatrix();mesh[b.s].setMatrixAt(i,o.matrix);
  col.setHSL(b.v[10],.85,b.spore?.3:b.glow?.9:.55);mesh[b.s].setColorAt(i,col)}
 mesh.forEach((m,i)=>{m.count=map[i].length;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true});
 pts.forEach((p,i)=>p.geometry.setAttribute('position',new T.Float32BufferAttribute(food.filter(f=>f.c==!!i).flatMap(f=>f.p),3)));
 zones.forEach((z,i)=>z.material.opacity=num('anti')/100*(i+1)*.07);
 ring.visible=!!(sel&&sel.alive);if(ring.visible)ring.position.set(...sel.p)}
-let yaw=.3,pit=.4,dist=55,ptr=new Map(),moved=0;const el=ren.domElement;
+let yaw=.3,pit=.4,dist=45,ptr=new Map(),moved=0;const el=ren.domElement;
 el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0};
 el.onpointermove=e=>{const a=ptr.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];moved+=Math.abs(dx)+Math.abs(dy);
  if(ptr.size==2){const q=[...ptr].find(x=>x[0]!=e.pointerId)[1];dist*=Math.hypot(a[0]-q[0],a[1]-q[1])/(Math.hypot(e.clientX-q[0],e.clientY-q[1])||1);dist=Math.max(10,Math.min(120,dist))}
@@ -107,7 +129,7 @@ el.onwheel=e=>{e.preventDefault();dist=Math.max(10,Math.min(120,dist+e.deltaY*.0
 el.onpointerup=e=>{ptr.delete(e.pointerId);if(moved>8)return;const r=el.getBoundingClientRect();
  let best=null,bd=28;const v=new T.Vector3();for(const b of bact){v.set(...b.p).project(cam);const q=Math.hypot((v.x+1)/2*r.width-(e.clientX-r.left),(1-v.y)/2*r.height-(e.clientY-r.top));if(q<bd){bd=q;best=b}}
  if(best){sel=best;$('sp').value=best.s;show(best.dna);$('msg').textContent=`محددة: ${SP[best.s][0]}، جيل ${best.gen}، طاقة ${best.e.toFixed(2)}`}};
-
+ 
 // panel
 SP.forEach((s,i)=>$('sp').add(new Option(s[0],i)));
 function show(d){$('dna').value=d.match(/.{8}/g).join(' ');$('info').textContent=SP[num('sp')][2];
@@ -129,8 +151,9 @@ let fr=0;function loop(){if(run)for(let i=0;i<num('spd');i++)sim();
 const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
 cam.position.set(dist*Math.cos(pit)*Math.sin(yaw),dist*Math.sin(pit),dist*Math.cos(pit)*Math.cos(yaw));cam.lookAt(0,0,0);
 document.querySelectorAll('#env label').forEach(l=>l.lastChild.textContent=l.querySelector('input').value);
-draw();if(fr++%15==0)stats();ren.render(scene,cam);requestAnimationFrame(loop)}
+draw();names();if(fr++%15==0)stats();ren.render(scene,cam);requestAnimationFrame(loop)}
 reset();show(make(SP[0][1]));loop();
 </script>
 </body>
 </html>
+ 
